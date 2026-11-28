@@ -21,9 +21,9 @@ rustPlatform.buildRustPackage rec {
   src = fetchFromGitHub {
     owner = "aldzikridp";
     repo = "cc-proxy";
-    rev = "7e4537fa8b488e3ad167184b9cd75dd7bad9fa0a";
+    rev = "9160edcfb882e2cf05901971de5e3b3351eec1b7";
     private = true;
-    hash = "sha256-7aoSzzAwud0gaf2m4v9bUVPwcENl2qqnJJe1ouHap80=";
+    hash = "sha256-PJMnzUQoV0iqPs1I6q4FG+DePctDr2CYN9xG07guwkE=";
   };
 
   # Cargo.lock is committed; this pins every crate in it.
