@@ -72,6 +72,9 @@
     (pkgs.callPackage ../pkgs/hax/default.nix { })
     (pkgs.callPackage ../pkgs/cc-proxy/default.nix { })
     (pkgs.python3Packages.callPackage ../pkgs/mcpc/default.nix { })
+    # Desktop app; wraps upstream's .deb. Writes ~/.config/LearnHarness at
+    # runtime (its own settings UI owns the model keys).
+    (pkgs.callPackage ../pkgs/learnharness/default.nix { })
   ];
   programs = {
     lazygit.enable = true;
