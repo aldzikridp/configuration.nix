@@ -19,7 +19,7 @@
 }:
 
 let
-  version = "0.6.1";
+  version = "0.7.0";
 in
 stdenv.mkDerivation {
   pname = "hax";
@@ -31,7 +31,7 @@ stdenv.mkDerivation {
   # string. Same choice as the AUR package.
   src = fetchurl {
     url = "https://github.com/OleksandrChekhovskyi/hax/releases/download/v${version}/hax-${version}.tar.xz";
-      hash = "sha256-tGwTGHdw36tXfO47CnfQx9YigMcVw7g5YCyoihrjeho=";
+      hash = "sha256-sfkPh/h2MMiSkrFB6qjQAKVOCz/VIUGA0M+SKZv1WCc=";
       #hash =lib.fakeHash;
   };
 
@@ -52,8 +52,16 @@ stdenv.mkDerivation {
     jansson
   ];
 
-  # Build only the program: the ~100 C test binaries are not run in this build.
-  ninjaFlags = [ "hax" ];
+  # Build only the program and its man pages: the ~100 C test binaries are not
+  # run in this build, but the man pages are installed and must exist first.
+  # Custom targets have no phony ninja alias, so name the rendered files.
+  ninjaFlags = [
+    "hax"
+    "hax.1"
+    "hax-config.5"
+    "hax-sessions.5"
+    "hax-providers.7"
+  ];
 
   doCheck = true;
   checkPhase = ''
