@@ -21,13 +21,13 @@ rustPlatform.buildRustPackage rec {
   src = fetchFromGitHub {
     owner = "aldzikridp";
     repo = "cc-proxy";
-    rev = "9160edcfb882e2cf05901971de5e3b3351eec1b7";
+    rev = "8cc3a8a0094ff5301cc8b8f8f0b10ee17cf3a522";
     private = true;
-    hash = "sha256-PJMnzUQoV0iqPs1I6q4FG+DePctDr2CYN9xG07guwkE=";
+    hash = "sha256-s7fp5ll2LsBjrFdBmbKR17Oe/g87qsiNeLoyDkKSG7Y=";
   };
 
   # Cargo.lock is committed; this pins every crate in it.
-  cargoHash = "sha256-AspUuSp5d+rbamHy//cVVnVOd7UCoAhbX0J4dVmySpk=";
+  cargoHash = "sha256-UOqKySy3NBmrH9+lP0C83Bu/6c6LVXEWa2imTmoaERQ=";
 
   # Upstream forbids unsafe code and denies clippy in CI; the suite is the unit
   # tests plus wiremock-backed integration tests (no real upstream call —

@@ -25,6 +25,9 @@ let
   '';
   LOCK_SCREEN = ''exec "${pkgs.swaylock-fancy}/bin/swaylock-fancy --daemonize; ${pkgs.gnupg}/bin/gpg-connect-agent updatestartuptty /bye > /dev/null"'';
   SUSPEND = ''exec "${pkgs.swaylock-fancy}/bin/swaylock-fancy --daemonize && systemctl suspend"'';
+  # home.nix already builds this for home.packages; calling package again is
+  # pure, so this resolves to that same store path rather than a second build.
+  CC_PROXY = "${pkgs.callPackage ../../pkgs/cc-proxy/default.nix { }}/bin/cc-proxy";
 
 in
 {
@@ -64,6 +67,7 @@ in
     config = {
       startup = [
         { command = "${pkgs.foot}/bin/foot -s"; }
+        { command = "${CC_PROXY}"; }
       ];
       defaultWorkspace = "workspace number 1";
       bars = [ {
