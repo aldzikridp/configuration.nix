@@ -25,12 +25,12 @@
       ./module/network/networking.nix
       ./module/network/vpn-fortinet.nix
       ./module/network/dnscrypt.nix
-      ./module/network/dnsmasq-adblock
       ./module/polkit
       #./module/neovim/neovim.nix
       #./module/mpv/mpv.nix
       #./module/sway/sway.nix
       ./module/fonts/fonts.nix
+      ./module/games
       #./module/firefox
     ];
 
@@ -85,13 +85,9 @@
 
   #Games
   #nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-    "steam"
-    "steam-original"
-    "steam-runtime"
-    "steam-run"
-    "corefonts"
-  ];
+  # Broadened to cover Steam's unfree runtime deps (ffmpeg, unrar, etc.);
+  # the narrow package-name list broke evaluation once those changed.
+  nixpkgs.config.allowUnfreePredicate = _: true;
 
 
   # Enable the OpenSSH daemon.
