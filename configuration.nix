@@ -31,7 +31,6 @@
       #./module/sway/sway.nix
       ./module/fonts/fonts.nix
       ./module/games
-      #./module/firefox
     ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;

@@ -49,10 +49,23 @@ in
           })
           extensions;
       DisableFirefoxStudies = true;
-      DisablePocket    = true;
-      DisableTelemetry = true;
+      DisableTelemetry      = true;
       DisableFirefoxAccounts = true;
       PasswordManagerEnabled = false;
+
+
+      # Performance prefs. Status is "user", not "default": the profile holds
+      # stale user_pref() values from the old autoConfig setup, which would win
+      # against a "default" status.
+      Preferences = {
+        "accessibility.force_disabled"                       = { Value = 1;     Status = "user"; Type = "number"; };
+        "browser.sessionstore.interval"                      = { Value = 60000; Status = "user"; Type = "number"; };
+        "browser.tabs.unloadOnLowMemory"                     = { Value = true;  Status = "user"; Type = "boolean"; };
+        "gfx.canvas.accelerated"                             = { Value = true;  Status = "user"; Type = "boolean"; };
+        "widget.dmabuf.enabled"                              = { Value = true;  Status = "user"; Type = "boolean"; };
+        "network.http.max-persistent-connections-per-server" = { Value = 16;    Status = "user"; Type = "number"; };
+        "network.http.request.max-start-delay"               = { Value = 0;     Status = "user"; Type = "number"; };
+      };
 
 
       HardwareAcceleration    = true;
@@ -68,7 +81,6 @@ in
         Highlights        = false;
         Pocket            = false;
         SponsoredPocket   = false;
-        Snippets          = false;
       };
 
 
@@ -77,8 +89,7 @@ in
       DisplayBookmarksToolbar = false;
 
       UserMessaging =
-      { WhatsNew                 = false;
-        FeatureRecommendations   = false;
+      { FeatureRecommendations   = false;
         ExtensionRecommendations = false;
         UrlbarInterventions      = false;
         MoreFromMozilla          = false;
@@ -93,13 +104,19 @@ in
       };
 
       # Turns off every AI feature (sidebar chatbot, smart windows, smart tab
-      # groups, link-preview key points, PDF alt text, speech recognition,
-      # translations) and locks the matching browser.ai.control.* prefs so
-      # neither the UI nor an experiment can re-enable them.
+      # groups, link-preview key points, PDF alt text, speech recognition)
+      # and locks the matching browser.ai.control.* prefs so neither the UI
+      # nor an experiment can re-enable them. Built-in translation is the one
+      # exception: it stays available and unlocked.
       AIControls = {
         Default = {
           Value  = "blocked";
           Locked = true;
+        };
+
+        Translations = {
+          Value  = "available";
+          Locked = false;
         };
       };
 
