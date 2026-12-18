@@ -13,7 +13,7 @@
     ./fzf.nix
     ./firefox
     ./neovim
-    ./aichat
+    ./ungoogle-chromium
   ];
   home.packages = with pkgs;[
     gopass
