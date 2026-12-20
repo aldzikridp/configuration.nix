@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, osConfig, ... }:
 {
   imports = [
     ./foot.nix
@@ -70,7 +70,15 @@
     # the OpenAI SDK, which hard-fails on an openai version mismatch.
     #((pkgs.unstable.extend (import ./python-package-extensions.nix)).python3Packages.callPackage ../pkgs/semsearch/default.nix { })
     (pkgs.callPackage ../pkgs/hax/default.nix { })
-    (pkgs.callPackage ../pkgs/cc-proxy/default.nix { })
+    (pkgs.callPackage ../pkgs/cc-proxy/default.nix {
+      # Same gate as xerj below: the tuned build only runs on EVA-02's CPU.
+      tuneForHost = osConfig.networking.hostName == "EVA-02";
+    })
+    (pkgs.callPackage ../pkgs/xerj/default.nix {
+      # Only EVA-02's CPU (Zen+) understands the AVX2/FMA code this build
+      # produces, so gate the host-tuned build on the host name.
+      tuneForHost = osConfig.networking.hostName == "EVA-02";
+    })
     (pkgs.python3Packages.callPackage ../pkgs/mcpc/default.nix { })
     # Desktop app; wraps upstream's .deb. Writes ~/.config/LearnHarness at
     # runtime (its own settings UI owns the model keys).

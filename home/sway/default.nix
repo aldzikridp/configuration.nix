@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, osConfig, lib, ... }:
 let
   MYTERM = "exec ${pkgs.foot}/bin/footclient -E";
   EXEC_TERM = "exec ${MYTERM} --single-instance";
@@ -27,7 +27,11 @@ let
   SUSPEND = ''exec "${pkgs.swaylock-fancy}/bin/swaylock-fancy --daemonize && systemctl suspend"'';
   # home.nix already builds this for home.packages; calling package again is
   # pure, so this resolves to that same store path rather than a second build.
-  CC_PROXY = "${pkgs.callPackage ../../pkgs/cc-proxy/default.nix { }}/bin/cc-proxy";
+  # tuneForHost must match home.nix's, or the two call sites would produce
+  # different derivations (one tuned, one portable).
+  CC_PROXY = "${pkgs.callPackage ../../pkgs/cc-proxy/default.nix {
+    tuneForHost = osConfig.networking.hostName == "EVA-02";
+  }}/bin/cc-proxy";
 
 in
 {
