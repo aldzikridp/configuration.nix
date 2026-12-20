@@ -12,6 +12,12 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  lld,
+  # Build the binary for this machine's CPU (znver1) instead of a portable
+  # baseline. Off by default so the output stays runnable on other hosts and
+  # safe to publish to a binary cache; see home.nix, which turns it on for
+  # EVA-02 only.
+  tuneForHost ? false,
 }:
 
 rustPlatform.buildRustPackage rec {
@@ -21,13 +27,29 @@ rustPlatform.buildRustPackage rec {
   src = fetchFromGitHub {
     owner = "aldzikridp";
     repo = "cc-proxy";
-    rev = "8cc3a8a0094ff5301cc8b8f8f0b10ee17cf3a522";
+    rev = "563f928b6fb099edaad1a4cae15ac536a0f3a754";
     private = true;
-    hash = "sha256-s7fp5ll2LsBjrFdBmbKR17Oe/g87qsiNeLoyDkKSG7Y=";
+    hash = "sha256-YjJSJCLB8QeCuE3jGRyWPvdMskHxkr2wSadM6ZBdxOs=";
   };
 
   # Cargo.lock is committed; this pins every crate in it.
   cargoHash = "sha256-UOqKySy3NBmrH9+lP0C83Bu/6c6LVXEWa2imTmoaERQ=";
+
+  # Upstream's [profile.release] is fat LTO with one codegen unit: single-
+  # threaded, and it OOM-killed rustc during the xerj build on this 13 GB box.
+  # Thin LTO + 16 units keeps cross-crate inlining while using all 8 threads.
+  CARGO_PROFILE_RELEASE_LTO = "thin";
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+
+  # lld shortens the final link, which fat/thin LTO makes the largest
+  # single-threaded step. target-cpu=native is gated on tuneForHost because
+  # the tuned binary only runs on this machine's CPU.
+  RUSTFLAGS = lib.optionalString tuneForHost "-C target-cpu=znver1 "
+    + "-C link-arg=-fuse-ld=lld";
+
+  # lld is found on PATH at link time; the C deps here are all pure Rust
+  # (rustls+ring), so it is the only toolchain addition.
+  nativeBuildInputs = [ lld ];
 
   # Upstream forbids unsafe code and denies clippy in CI; the suite is the unit
   # tests plus wiremock-backed integration tests (no real upstream call —
